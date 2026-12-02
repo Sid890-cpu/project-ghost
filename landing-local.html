@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Ghost — Local Web Reading Layer for Desktop AI Agents</title>
+<meta name="description" content="Run Ghost locally as an MCP server. Your residential IP, your browser sessions, tight JSON for Cursor, Claude Code and Windsurf.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMono-Regular','Menlo','monospace'] } } } }
+</script>
+<style>
+  body{background:#07080c;color:#e6e9f2;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+  .glow{background:radial-gradient(60% 50% at 50% 0%,rgba(0,255,136,.14),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(0,170,255,.12),transparent 70%)}
+  .grad{background:linear-gradient(90deg,#00ff88,#00aaff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+  .cursor{display:inline-block;width:8px;height:1em;background:#00ff88;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body class="antialiased">
+<div class="glow absolute inset-x-0 top-0 h-[600px] pointer-events-none"></div>
+
+<main class="relative max-w-5xl mx-auto px-4 sm:px-6">
+
+  <!-- Header -->
+  <header class="pt-16 sm:pt-24 text-center">
+    <span class="inline-block text-xs font-mono px-3 py-1 rounded-full border border-emerald-400/30 text-emerald-300 bg-emerald-400/5">Early access · in development</span>
+    <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold tracking-tight">
+      <span aria-hidden="true">👻</span> Project Ghost
+    </h1>
+    <p class="mt-4 text-xl sm:text-2xl font-semibold grad">The Local Web Reading Layer for Desktop AI Agents</p>
+    <p class="mt-2 text-slate-400">Cursor · Claude Code · Windsurf</p>
+  </header>
+
+  <!-- Hook -->
+  <section class="mt-12 max-w-2xl mx-auto text-center">
+    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed">
+      Stop getting blocked by Cloudflare walls or wasting 90% of your prompt context window on messy cloud markdown text.
+      <span class="text-white font-semibold">Run Ghost locally as an MCP server.</span>
+    </p>
+    <a href="#signup" class="inline-block mt-8 px-6 py-3 rounded-lg font-semibold text-black bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-90 transition">Get early access →</a>
+  </section>
+
+  <!-- Pillars -->
+  <section class="mt-20 grid gap-4 md:grid-cols-3">
+    <div class="card rounded-2xl p-6">
+      <div class="text-3xl">🚫</div>
+      <h3 class="mt-3 text-lg font-bold">Unblockable Footprint</h3>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Runs fetches from your local residential IP using a stealth browser—bypassing Bloomberg &amp; Salesforce walls seamlessly.</p>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <div class="text-3xl">🔑</div>
+      <h3 class="mt-3 text-lg font-bold">Session Cookie Inheritance</h3>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Automatically inherits your open local browser profiles. Read private enterprise dashboards behind login paywalls securely.</p>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <div class="text-3xl">📉</div>
+      <h3 class="mt-3 text-lg font-bold">Shadow Sync Cache</h3>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Distills layout trees on-device, passing your agent tight, concise JSON data cards. Cuts LLM token costs by up to 90%.</p>
+    </div>
+  </section>
+
+  <!-- Terminal -->
+  <section class="mt-20 max-w-2xl mx-auto">
+    <h2 class="text-center text-2xl font-bold">Two commands. Localhost. Done.</h2>
+    <div class="mt-6 rounded-xl overflow-hidden border border-white/10 bg-[#0b0d13] shadow-2xl shadow-emerald-500/5">
+      <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.02]">
+        <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span><span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span><span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+        <span class="ml-3 text-xs text-slate-500 font-mono">~/terminal</span>
+      </div>
+      <pre class="p-5 text-sm sm:text-base font-mono leading-7 overflow-x-auto"><span class="text-emerald-400">$</span> npm install -g @project-ghost/local
+<span class="text-emerald-400">$</span> ghost start --port 8383
+<span class="text-slate-500"># MCP server → http://localhost:8383/mcp</span><span class="cursor ml-1"></span></pre>
+    </div>
+    <p class="mt-3 text-center text-xs text-slate-500">Preview of the planned install flow — not released yet.</p>
+  </section>
+
+  <!-- CTA -->
+  <section id="signup" class="mt-20 mb-24 max-w-xl mx-auto">
+    <div class="card rounded-2xl p-6 sm:p-8 border-emerald-400/20">
+      <h2 class="text-2xl font-bold text-center">Get early access</h2>
+      <p class="mt-2 text-center text-sm text-slate-400">No spam. One email when the local build is ready.</p>
+      <form id="f" class="mt-6 flex flex-col gap-3" novalidate>
+        <label for="email" class="sr-only">Enter your developer email</label>
+        <input id="email" name="email" type="email" required autocomplete="email" placeholder="Enter your developer email"
+          class="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-emerald-400 focus:outline-none text-white placeholder-slate-500">
+        <!-- honeypot -->
+        <input type="text" id="hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+        <button id="btn" type="submit"
+          class="w-full px-4 py-3 rounded-lg font-bold text-black bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-90 transition disabled:opacity-60">
+          Get Free Local MCP Server Access
+        </button>
+        <p id="msg" class="text-sm text-center min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="pb-10 text-center text-xs text-slate-600">© Project Ghost</footer>
+</main>
+
+<script>
+// ── Email collection (anonymous: stores only the email + timestamp) ──
+// Supabase REST. Set these two, then run the SQL from the notes (table: waitlist).
+const SUPABASE_URL = "https://mlsjotcmtohznujpwbhe.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1sc2pvdGNtdG9oem51anB3YmhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzMDAwNzUsImV4cCI6MjA4Nzg3NjA3NX0.xz-6zN1MZddpwNe0Qcykf49BmSSzYSW0IEJyw3ar8uc";
+
+const f = document.getElementById('f'), btn = document.getElementById('btn'),
+      msg = document.getElementById('msg'), email = document.getElementById('email');
+
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (document.getElementById('hp').value) return;           // bot
+  const v = email.value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+    msg.className = 'text-sm text-center text-red-400'; msg.textContent = 'Enter a valid email.'; return;
+  }
+  btn.disabled = true; msg.className = 'text-sm text-center text-slate-400'; msg.textContent = 'Saving…';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/waitlist', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: v })
+    });
+    if (r.ok || r.status === 409) {                           // 409 = already signed up
+      msg.className = 'text-sm text-center text-emerald-400'; msg.textContent = "You're on the list. 👻";
+      f.reset();
+    } else throw new Error(r.status);
+  } catch (err) {
+    msg.className = 'text-sm text-center text-red-400'; msg.textContent = 'Something failed. Try again.';
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>
