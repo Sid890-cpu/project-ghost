@@ -1046,7 +1046,7 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
   document.querySelectorAll('.res-card').forEach(el => barIO.observe(el));
 
   // EmailJS init
-  emailjs.init('UMQ-tfr_9iVu8Ck0D');
+  emailjs.init('cFzNavQkEEbCk5vFZ');
 
   // Download full JSON
   function downloadJSON() {
@@ -1136,7 +1136,7 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
       trackEvent('instant_key_generated', {plan: plan, email: email});
 
       // Also send email notification
-      emailjs.send('service_6s1n7t4', 'template_dyzzftu', {
+      emailjs.send('service_7ywf8y5', 'template_d7aa6um', {
         from_name: name || email,
         from_email: email,
         message: `[INSTANT KEY GENERATED]\nPlan: ${plan}\nKey: ${data.key}`,
@@ -1209,7 +1209,7 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
     status.textContent = '';
     status.className = 'cf-status';
 
-    emailjs.send('service_6s1n7t4', 'template_dyzzftu', {
+    emailjs.send('service_7ywf8y5', 'template_d7aa6um', {
       from_name: name,
       from_email: email,
       message: `[API KEY REQUEST]\nPlan: ${plan.toUpperCase()}\nWhat they're building: ${message}`,
