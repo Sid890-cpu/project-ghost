@@ -244,6 +244,10 @@
     .try-bar{height:3px;background:var(--border);border-radius:2px;margin-top:10px;overflow:hidden}
     .try-bar-fill{height:100%;background:var(--green);border-radius:2px;transition:width 0.8s ease}
     .try-code{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);background:rgba(0,229,160,0.05);border:1px solid rgba(0,229,160,0.15);border-radius:6px;padding:10px 14px;margin-top:14px;white-space:pre}
+    .try-notice{margin-top:14px;padding:14px 16px;border:1px solid rgba(245,166,35,.3);border-left:3px solid var(--amber);background:rgba(245,166,35,.06);border-radius:8px;font-size:13px;line-height:1.65;color:#c9cfe0}
+    .try-notice strong{color:var(--amber)}
+    .try-notice a{color:var(--green);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    .try-notice a:hover{color:var(--green-d)}
     .try-output-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;flex-wrap:wrap}
     .try-output-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px}
     .try-download-btn{display:flex;align-items:center;gap:6px;background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.3);color:var(--green);font-family:'DM Mono',monospace;font-size:11px;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all 0.2s;white-space:nowrap;text-decoration:none}
@@ -551,8 +555,7 @@
           <div class="code-bdy"><pre>{
   <span class="tp">"mcpServers"</span>: {
     <span class="tp">"project-ghost"</span>: {
-      <span class="tp">"url"</span>: <span class="ts">"https://project-ghost-production
-             .up.railway.app/mcp"</span>
+      <span class="tp">"url"</span>: <span class="ts">"https://project-ghost-rkwm.onrender.com/mcp"</span>
     }
   }
 }</pre></div>
@@ -639,6 +642,9 @@
         <div class="try-result-body" id="tryBody"></div>
       </div>
       <div class="try-error" id="tryError" style="display:none"></div>
+      <div class="try-notice" role="note">
+        <span class="try-notice-text">ℹ️ <strong>Notice:</strong> The cloud preview mode works only for standard, un-firewalled sites. Highly protected enterprise domains (like Bloomberg, Salesforce, or Nike) will block cloud data center IPs. To scrape any exclusive, firewall-protected site or private login dashboard natively via your residential IP, sign up for our upcoming <a href="/landing-local.html">Local MCP Desktop Build</a>.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -805,8 +811,8 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
           </div>
         </div>
         <div class="contact-direct">
-          <span class="contact-direct-label">Or email us directly →(projectghost12@proton.me)</span>
-          <a href="https://mail.google.com/mail/?view=cm&to=projectghost12@proton.me&su=API Key Request" target="_blank" class="contact-direct-email"><span class="__cf_email__" data-cfemail="e4b4968b8e818790a38c8b9790bbbba48b9190888b8b8fca878b89">[email&#160;protected]</span></a>
+          <span class="contact-direct-label">Or email us directly →</span>
+          <a href="https://mail.google.com/mail/?view=cm&to=ProjectGhost__@outlook.com&su=API Key Request" target="_blank" class="contact-direct-email"><span class="__cf_email__" data-cfemail="e4b4968b8e818790a38c8b9790bbbba48b9190888b8b8fca878b89">[email&#160;protected]</span></a>
         </div>
       </div>
     </div>
@@ -1117,7 +1123,7 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
         `&nbsp;&nbsp;-H "Content-Type: application/json" \<br>` +
         `&nbsp;&nbsp;-d '{"url": "https://apple.com"}'<br><br>` +
         `<span style="color:#5a6480"># Python</span><br>` +
-        `requests.post("...railway.app/distill",<br>` +
+        `requests.post("...onrender.com/distill",<br>` +
         `&nbsp;&nbsp;headers={"Authorization": <span style="color:#f59e0b">"Bearer ${data.key}"</span>},<br>` +
         `&nbsp;&nbsp;json={"url": "https://apple.com"})`;
       document.getElementById('keyResult').style.display = 'block';
@@ -1137,7 +1143,7 @@ GET /search?<span class="tp">q</span>=<span class="ts">nvidia</span>&amp;<span c
       }).catch(() => {});
 
     } catch(e) {
-      status.textContent = '✗ Something went wrong. Email us at projectghost12@proton.me';
+      status.textContent = '✗ Something went wrong. Email us at ProjectGhost__@outlook.com';
       status.className = 'cf-status error';
       btn.disabled = false;
       btn.textContent = '⚡ Get Instant API Key';
