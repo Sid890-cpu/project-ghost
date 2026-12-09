@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Ghost — Local Web Reading Layer for Desktop AI Agents</title>
-<meta name="description" content="Run Ghost locally as an MCP server. Your residential IP, your browser sessions, tight JSON for Cursor, Claude Code and Windsurf.">
+<meta name="description" content="Run Ghost locally as an MCP server or a plain REST API. Your own IP and browser, tight JSON for Cursor, Claude Code, Windsurf and any script.">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
 tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMono-Regular','Menlo','monospace'] } } } }
@@ -16,6 +16,8 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
   .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
   .cursor{display:inline-block;width:8px;height:1em;background:#00ff88;vertical-align:-2px;animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
+  .tab{color:#94a3b8;transition:.15s}.tab:hover{color:#fff}
+  .tab.on{background:rgba(0,255,136,.12);color:#6ee7b7}
 </style>
 </head>
 <body class="antialiased">
@@ -23,8 +25,13 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
 
 <main class="relative max-w-5xl mx-auto px-4 sm:px-6">
 
+  <!-- Top nav -->
+  <nav class="pt-6 flex items-center justify-between text-sm">
+    <a href="/index.html" class="inline-flex items-center gap-1 text-slate-400 hover:text-emerald-300 transition">← Back to Cloud Preview Demo</a>
+  </nav>
+
   <!-- Header -->
-  <header class="pt-16 sm:pt-24 text-center">
+  <header class="pt-12 sm:pt-20 text-center">
     <span class="inline-block text-xs font-mono px-3 py-1 rounded-full border border-emerald-400/30 text-emerald-300 bg-emerald-400/5">Early access · in development</span>
     <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold tracking-tight">
       <span aria-hidden="true">👻</span> Project Ghost
@@ -57,7 +64,8 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
     <div class="card rounded-2xl p-6">
       <div class="text-3xl">📉</div>
       <h3 class="mt-3 text-lg font-bold">Shadow Sync Cache</h3>
-      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Distills pages on your device into short, structured JSON, so your agent gets the key facts instead of raw HTML. Typically cuts tokens by 90% or more.</p>
+      <p class="mt-2 text-sm text-slate-400 leading-relaxed">Distills page layout structures locally on an on-device SQLite database. Automatically performs structural diffing on subsequent queries to feed your agent clean updates, instantly slashing context-window LLM token taxes by up to 99.9%.</p>
+      <span class="inline-block mt-3 text-[11px] font-mono px-2 py-0.5 rounded border border-emerald-400/30 text-emerald-300">Repeat visits: only what changed</span>
     </div>
   </section>
 
@@ -75,6 +83,24 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
 <span class="text-amber-400"># ⚠ coming soon — these commands are not valid yet</span><span class="cursor ml-1"></span></pre>
     </div>
     <p class="mt-3 text-center text-xs text-slate-500">Preview of the planned install flow — not released yet.</p>
+  </section>
+
+  <!-- Universal REST API -->
+  <section class="mt-16 max-w-2xl mx-auto">
+    <h2 class="text-center text-2xl font-bold">🔌 Universal Local REST API Endpoint</h2>
+    <p class="mt-3 text-center text-slate-400 leading-relaxed">Not using Cursor? Query Ghost Local directly from any backend script, CLI task, or automation pipeline using standard HTTP requests:</p>
+    <div class="mt-6 rounded-xl overflow-hidden border border-white/10 bg-[#0b0d13] shadow-2xl shadow-sky-500/5">
+      <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-white/10 bg-white/[0.02]">
+        <div class="flex gap-1" role="tablist" aria-label="Code examples">
+          <button class="tab px-3 py-1.5 rounded-md text-xs font-mono" data-tab="curl" role="tab">curl</button>
+          <button class="tab px-3 py-1.5 rounded-md text-xs font-mono" data-tab="py" role="tab">Python</button>
+          <button class="tab px-3 py-1.5 rounded-md text-xs font-mono" data-tab="ps" role="tab">PowerShell</button>
+        </div>
+        <button id="copy" type="button" class="px-3 py-1.5 rounded-md text-xs font-mono border border-white/10 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition">Copy</button>
+      </div>
+      <pre id="code" class="p-5 text-sm font-mono leading-7 overflow-x-auto whitespace-pre"></pre>
+    </div>
+    <p class="mt-3 text-center text-xs text-slate-500">Runs against Ghost Local on your own machine (<span class="font-mono">localhost:8383</span>). Part of the early-access build — not released yet.</p>
   </section>
 
   <!-- CTA -->
@@ -100,6 +126,34 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
   <footer class="pb-10 text-center text-xs text-slate-600">© Project Ghost</footer>
 </main>
 
+<script>
+// ── REST examples: tabs + copy ──
+const SNIPPETS = {
+  curl: `$ curl -X POST http://localhost:8383/distill \\
+  -H "Content-Type: application/json" \\
+  -d '{"url": "https://bloomberg.com"}'`,
+  py: `import requests
+
+r = requests.post("http://localhost:8383/distill",
+                  json={"url": "https://bloomberg.com"})
+print(r.json())`,
+  ps: `Invoke-RestMethod -Method Post -Uri http://localhost:8383/distill -ContentType "application/json" -Body '{"url":"https://bloomberg.com"}'`
+};
+const codeEl = document.getElementById('code');
+function showTab(k){
+  codeEl.textContent = SNIPPETS[k];
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  codeEl.dataset.tab = k;
+}
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+showTab('curl');
+document.getElementById('copy').addEventListener('click', async (e) => {
+  const raw = SNIPPETS[codeEl.dataset.tab].replace(/^\$ /, '');
+  try { await navigator.clipboard.writeText(raw); e.target.textContent = 'Copied ✓'; }
+  catch (_) { e.target.textContent = 'Press Ctrl+C'; }
+  setTimeout(() => e.target.textContent = 'Copy', 1500);
+});
+</script>
 <script>
 // ── Email collection (anonymous: stores only the email + timestamp) ──
 // Supabase REST. Set these two, then run the SQL from the notes (table: waitlist).
