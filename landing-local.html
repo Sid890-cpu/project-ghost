@@ -32,7 +32,7 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
 
   <!-- Header -->
   <header class="pt-12 sm:pt-20 text-center">
-    <span class="inline-block text-xs font-mono px-3 py-1 rounded-full border border-emerald-400/30 text-emerald-300 bg-emerald-400/5">Early access · in development</span>
+    <span class="inline-block text-xs font-mono px-3 py-1 rounded-full border border-emerald-400/30 text-emerald-300 bg-emerald-400/5">Early release · v0.1 · free</span>
     <h1 class="mt-6 text-4xl sm:text-6xl font-extrabold tracking-tight">
       <span aria-hidden="true">👻</span> Project Ghost
     </h1>
@@ -46,7 +46,7 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
       Stop getting blocked by Cloudflare walls or wasting 90% of your prompt context window on messy cloud markdown text.
       <span class="text-white font-semibold">Run Ghost locally as an MCP server.</span>
     </p>
-    <a href="#signup" class="inline-block mt-8 px-6 py-3 rounded-lg font-semibold text-black bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-90 transition">Get early access →</a>
+    <a href="#install" class="inline-block mt-8 px-6 py-3 rounded-lg font-semibold text-black bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-90 transition">Install now ↓</a>
   </section>
 
   <!-- Pillars -->
@@ -70,19 +70,21 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
   </section>
 
   <!-- Terminal -->
-  <section class="mt-20 max-w-2xl mx-auto">
+  <section id="install" class="mt-20 max-w-2xl mx-auto">
     <h2 class="text-center text-2xl font-bold">Two commands. Localhost. Done.</h2>
     <div class="mt-6 rounded-xl overflow-hidden border border-white/10 bg-[#0b0d13] shadow-2xl shadow-emerald-500/5">
       <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.02]">
         <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span><span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span><span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
-        <span class="ml-3 text-xs text-amber-400 font-mono">PREVIEW — COMING SOON · not yet released</span>
+        <span class="ml-3 text-xs text-emerald-400 font-mono">terminal · pip install works today</span>
       </div>
-      <pre class="p-5 text-sm sm:text-base font-mono leading-7 overflow-x-auto"><span class="text-emerald-400">$</span> npm install -g @project-ghost/local
+      <pre class="p-5 text-sm sm:text-base font-mono leading-7 overflow-x-auto"><span class="text-emerald-400">$</span> pip install project-ghost-local
 <span class="text-emerald-400">$</span> ghost start --port 8383
-<span class="text-slate-500"># MCP server → http://localhost:8383/mcp</span>
-<span class="text-amber-400"># ⚠ coming soon — these commands are not valid yet</span><span class="cursor ml-1"></span></pre>
+<span class="text-slate-500"># MCP server → http://localhost:8383/mcp</span><span class="cursor ml-1"></span></pre>
     </div>
-    <p class="mt-3 text-center text-xs text-slate-500">Preview of the planned install flow — not released yet.</p>
+    <p class="mt-3 text-center text-xs text-slate-500">Needs Python 3.10+ and Google Chrome. Add the MCP URL to Cursor, Claude Code or Windsurf, or call the REST API.</p>
+    <div class="mt-4 rounded-lg border border-amber-400/30 bg-amber-400/5 px-4 py-3 text-sm text-slate-300 leading-relaxed" role="note">
+      <strong class="text-amber-300">Heads up on speed:</strong> Ghost loads pages in a real Chrome window on your computer, so it is slower than a cloud API. Light pages take a few seconds. Heavy news and bot-protected sites can take 30 seconds to a few minutes, and the first request is slower because Chrome has to start. Repeat reads of the same page are cheaper in tokens, not faster to load.
+    </div>
   </section>
 
   <!-- Universal REST API -->
@@ -100,14 +102,14 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
       </div>
       <pre id="code" class="p-5 text-sm font-mono leading-7 overflow-x-auto whitespace-pre"></pre>
     </div>
-    <p class="mt-3 text-center text-xs text-slate-500">Runs against Ghost Local on your own machine (<span class="font-mono">localhost:8383</span>). Part of the early-access build — not released yet.</p>
+    <p class="mt-3 text-center text-xs text-slate-500">Runs against Ghost Local on your own machine (<span class="font-mono">localhost:8383</span>). Included in v0.1.</p>
   </section>
 
   <!-- CTA -->
   <section id="signup" class="mt-20 mb-24 max-w-xl mx-auto">
     <div class="card rounded-2xl p-6 sm:p-8 border-emerald-400/20">
-      <h2 class="text-2xl font-bold text-center">Get early access</h2>
-      <p class="mt-2 text-center text-sm text-slate-400">No spam. One email when the local build is ready.</p>
+      <h2 class="text-2xl font-bold text-center">Get updates</h2>
+      <p class="mt-2 text-center text-sm text-slate-400">No spam. Email me when new versions ship (crawling, watch lists).</p>
       <form id="f" class="mt-6 flex flex-col gap-3" novalidate>
         <label for="email" class="sr-only">Enter your developer email</label>
         <input id="email" name="email" type="email" required autocomplete="email" placeholder="Enter your developer email"
@@ -116,7 +118,7 @@ tailwind.config = { theme: { extend: { fontFamily: { mono: ['ui-monospace','SFMo
         <input type="text" id="hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
         <button id="btn" type="submit"
           class="w-full px-4 py-3 rounded-lg font-bold text-black bg-gradient-to-r from-emerald-400 to-sky-400 hover:opacity-90 transition disabled:opacity-60">
-          Get Free Local MCP Server Access
+          Get Updates
         </button>
         <p id="msg" class="text-sm text-center min-h-[1.25rem]" role="status" aria-live="polite"></p>
       </form>
